@@ -1,0 +1,48 @@
+export const skillsData = [
+  {
+    icon: '⚡',
+    label: 'Frontend Development',
+    color: '#3B82F6',
+    bg: 'rgba(59,130,246,0.12)',
+    tags: [
+      'React.js',
+      'Next.js',
+      'JavaScript',
+      'Tailwind CSS',
+      'HTML5',
+      'CSS3',
+      'Framer Motion',
+      'Redux',
+    ],
+  },
+  {
+    icon: '🔧',
+    label: 'Core Competencies',
+    color: '#22C55E',
+    bg: 'rgba(34,197,94,0.12)',
+    tags: [
+      'Responsive Design',
+      'Accessibility (A11y)',
+      'Performance Optimization',
+      'API Integration',
+      'Clean Code Principles',
+      'Component-Based Architecture',
+      'Version Control Workflow',
+    ],
+  },
+  {
+    icon: '🛠️',
+    label: 'Tools & Platforms',
+    color: '#A855F7',
+    bg: 'rgba(168,85,247,0.12)',
+    tags: [
+      'Git & GitHub',
+      'VS Code',
+      'Figma',
+      'Vite',
+      'Vercel',
+      'Netlify',
+      'Linux',
+    ],
+  },
+];

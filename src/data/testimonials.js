@@ -1,0 +1,42 @@
+export const testimonialsData = [
+  {
+    initial: 'A',
+    color: 'linear-gradient(135deg, #3B82F6, #2563EB)',
+    name: 'Anitha Mugisha',
+    role: 'CEO, A&D Couture',
+    stars: 5,
+    text: 'I’ve seen Hygue’s growth firsthand. His commitment to learning, improving, and building meaningful digital experiences makes me confident in his future as a developer.',
+  },
+  {
+    initial: 'R',
+    color: 'linear-gradient(135deg, #22C55E, #16a34a)',
+    name: 'Raphael Mwangi',
+    role: 'Software Engineer, Student',
+    stars: 5,
+    text: 'Hygue builds clean, responsive interfaces and always pays attention to detail. Working with him was seamless.',
+  },
+  {
+    initial: 'D',
+    color: 'linear-gradient(135deg, #a855f7, #7c3aed)',
+    name: 'David Ndanyuzwe',
+    role: 'Founder, CEO, Ubuntu HealthCircle',
+    stars: 5,
+    text: 'Hygue brings dedication and purpose to everything he works on. His technical skills, combined with his commitment to impact-driven solutions, make him a valuable contributor to any team.',
+  },
+  {
+    initial: 'A',
+    color: 'linear-gradient(135deg, #f97316, #ea580c)',
+    name: 'Adrian Andraza',
+    role: 'Project Collaborator',
+    stars: 4,
+    text: 'He approaches challenges calmly and always finds practical solutions. Very reliable developer.',
+  },
+  {
+    initial: 'K',
+    color: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+    name: 'Kevin Kamau',
+    role: 'Product Design Enthusiast',
+    stars: 5,
+    text: 'Hygue combines clean design with functionality. His work feels modern and purposeful.',
+  },
+];
