@@ -1,8 +1,18 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTheme } from '../../hooks/useTheme';
 
 export default function Contact() {
   const { dark } = useTheme();
+
+  // 1. Add state to detect mobile view for responsive inline styles
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -50,7 +60,6 @@ export default function Contact() {
     display: 'block',
   };
 
-  // Social Links Data
   const socialLinks = [
     {
       label: 'GitHub',
@@ -73,13 +82,19 @@ export default function Contact() {
     <section
       id="contact"
       style={{
-        padding: '100px 0',
+        padding: isMobile ? '60px 0' : '100px 0', // Reduced padding for mobile
         background: dark ? '#1E293B' : '#FFFFFF',
       }}
     >
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 28px' }}>
+      <div
+        style={{
+          maxWidth: 1200,
+          margin: '0 auto',
+          padding: isMobile ? '0 20px' : '0 28px',
+        }}
+      >
         {/* HEADER */}
-        <div style={{ textAlign: 'center', marginBottom: 64 }}>
+        <div style={{ textAlign: 'center', marginBottom: isMobile ? 40 : 64 }}>
           <p
             style={{
               fontSize: 12,
@@ -117,6 +132,7 @@ export default function Contact() {
               maxWidth: 480,
               margin: '0 auto',
               color: dark ? '#94A3B8' : '#475569',
+              lineHeight: 1.6,
             }}
           >
             Have a project in mind? I'd love to hear from you. Let's build
@@ -124,18 +140,18 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* CONTENT GRID */}
+        {/* CONTENT GRID - Fixed for mobile */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1.5fr',
-            gap: 56,
+            // Change to 1 column on mobile, 2 columns on desktop
+            gridTemplateColumns: isMobile ? '1fr' : '1fr 1.5fr',
+            gap: isMobile ? 40 : 56,
             alignItems: 'start',
           }}
         >
           {/* LEFT — CONTACT INFO */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-            {/* Info items */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
             {[
               {
                 icon: '📧',
@@ -159,18 +175,18 @@ export default function Contact() {
             ].map((item) => (
               <div
                 key={item.label}
-                style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}
+                style={{ display: 'flex', alignItems: 'center', gap: 16 }}
               >
                 <div
                   style={{
-                    width: 52,
-                    height: 52,
-                    borderRadius: 14,
+                    width: 48,
+                    height: 48,
+                    borderRadius: 12,
                     background: item.color,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: 22,
+                    fontSize: 20,
                     flexShrink: 0,
                   }}
                 >
@@ -179,9 +195,10 @@ export default function Contact() {
                 <div>
                   <div
                     style={{
-                      fontSize: 12,
+                      fontSize: 11,
                       color: dark ? '#94A3B8' : '#475569',
-                      marginBottom: 4,
+                      textTransform: 'uppercase',
+                      tracking: '1px',
                     }}
                   >
                     {item.label}
@@ -203,22 +220,21 @@ export default function Contact() {
               </div>
             ))}
 
-            {/* Divider */}
             <div
               style={{
                 height: 1,
                 background: dark ? '#334155' : '#E2E8F0',
+                margin: '8px 0',
               }}
             />
 
-            {/* Social links */}
             <div>
               <div
                 style={{
                   fontSize: 13,
                   fontWeight: 600,
                   color: dark ? '#94A3B8' : '#475569',
-                  marginBottom: 16,
+                  marginBottom: 12,
                 }}
               >
                 Find me on
@@ -230,30 +246,16 @@ export default function Contact() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    title={s.label}
                     style={{
-                      width: 44,
-                      height: 44,
+                      width: 40,
+                      height: 40,
                       borderRadius: '50%',
-                      border: dark ? '2px solid #334155' : '2px solid #E2E8F0',
+                      border: dark ? '1px solid #334155' : '1px solid #E2E8F0',
                       background: dark ? 'rgba(30, 41, 59, 0.5)' : 'white',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      transition: 'all 0.2s',
                       padding: '10px',
-                      cursor: 'pointer',
-                      textDecoration: 'none',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'translateY(-3px)';
-                      e.currentTarget.style.borderColor = '#3B82F6';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = 'translateY(0)';
-                      e.currentTarget.style.borderColor = dark
-                        ? '#334155'
-                        : '#E2E8F0';
                     }}
                   >
                     <img
@@ -263,7 +265,6 @@ export default function Contact() {
                         width: '100%',
                         height: '100%',
                         objectFit: 'contain',
-                        // Optional: Makes black GitHub icon white in dark mode
                         filter:
                           dark && s.label === 'GitHub' ? 'invert(1)' : 'none',
                       }}
@@ -273,34 +274,33 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Info card */}
             <div
               style={{
                 background: 'linear-gradient(135deg, #3B82F6, #2563EB)',
                 borderRadius: 20,
-                padding: '28px 24px',
-                boxShadow: '0 8px 32px rgba(59,130,246,0.35)',
+                padding: '24px',
+                boxShadow: '0 8px 32px rgba(59,130,246,0.2)',
               }}
             >
               <div
                 style={{
-                  fontSize: 18,
+                  fontSize: 17,
                   fontWeight: 700,
                   color: '#FFFFFF',
-                  marginBottom: 8,
+                  marginBottom: 6,
                 }}
               >
                 Let's work together!
               </div>
               <div
                 style={{
-                  fontSize: 14,
-                  color: 'rgba(255,255,255,0.8)',
-                  lineHeight: 1.7,
+                  fontSize: 13,
+                  color: 'rgba(255,255,255,0.85)',
+                  lineHeight: 1.6,
                 }}
               >
-                I'm currently available for freelance projects and full-time
-                opportunities. Let's create something amazing!
+                Currently available for freelance projects and full-time
+                opportunities.
               </div>
             </div>
           </div>
@@ -308,31 +308,30 @@ export default function Contact() {
           {/* RIGHT — FORM */}
           <form
             onSubmit={handleSubmit}
-            style={{ display: 'flex', flexDirection: 'column', gap: 20 }}
+            style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
           >
-            {/* Success message */}
             {submitted && (
               <div
                 style={{
                   background: 'rgba(34,197,94,0.15)',
                   border: '1px solid rgba(34,197,94,0.4)',
                   borderRadius: 12,
-                  padding: '14px 20px',
+                  padding: '12px',
                   color: '#22C55E',
-                  fontSize: 14,
+                  fontSize: 13,
                   fontWeight: 600,
                   textAlign: 'center',
                 }}
               >
-                ✅ Message sent successfully! I'll get back to you soon.
+                ✅ Message sent! I'll get back to you soon.
               </div>
             )}
 
-            {/* First + Last name row */}
+            {/* Name Row - Stack on mobile */}
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
+                gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
                 gap: 16,
               }}
             >
@@ -360,7 +359,6 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Email */}
             <div>
               <label style={labelStyle}>Email Address</label>
               <input
@@ -374,7 +372,6 @@ export default function Contact() {
               />
             </div>
 
-            {/* Subject */}
             <div>
               <label style={labelStyle}>Subject</label>
               <input
@@ -387,7 +384,6 @@ export default function Contact() {
               />
             </div>
 
-            {/* Message */}
             <div>
               <label style={labelStyle}>Message</label>
               <textarea
@@ -396,16 +392,15 @@ export default function Contact() {
                 onChange={handleChange}
                 placeholder="Tell me about your project..."
                 required
-                rows={6}
-                style={{ ...inputStyle, resize: 'vertical', minHeight: 140 }}
+                rows={5}
+                style={{ ...inputStyle, resize: 'vertical', minHeight: 120 }}
               />
             </div>
 
-            {/* Submit button */}
             <button
               type="submit"
               style={{
-                alignSelf: 'flex-start',
+                width: isMobile ? '100%' : 'auto', // Full width button on mobile
                 background: 'linear-gradient(135deg, #3B82F6, #2563EB)',
                 color: '#FFFFFF',
                 padding: '14px 32px',
@@ -414,8 +409,7 @@ export default function Contact() {
                 fontSize: 15,
                 border: 'none',
                 cursor: 'pointer',
-                boxShadow: '0 4px 18px rgba(59,130,246,0.35)',
-                transition: 'transform 0.2s, box-shadow 0.2s',
+                boxShadow: '0 4px 18px rgba(59,130,246,0.3)',
                 fontFamily: 'inherit',
               }}
             >

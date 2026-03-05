@@ -22,14 +22,11 @@ export default function About() {
                   : 'linear-gradient(160deg, #E2E8F0, rgba(59,130,246,0.12))',
               }}
             >
-              {/* Profile Image (Replaced silhouette) */}
               <img
                 src="/images/pr.png"
                 alt="About Hygue"
                 className="w-full h-full object-cover"
-                style={{
-                  display: 'block',
-                }}
+                style={{ display: 'block' }}
               />
             </div>
 
@@ -89,7 +86,7 @@ export default function About() {
                 dark ? 'text-[#94A3B8]' : 'text-[#475569]'
               }`}
             >
-              I'am a front-end developer passionate about using technology to
+              I am a front-end developer passionate about using technology to
               empower communities and expand opportunities. I develop
               responsive, user-focused web applications with HTML, CSS,
               JavaScript, and React, turning ideas into impactful digital
@@ -97,7 +94,7 @@ export default function About() {
             </p>
 
             {/* ── Info Grid ── */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 ['Name', 'Ndanyuzwe Hygue'],
                 ['Location', 'Nairobi, Kenya 🇰🇪'],
@@ -109,13 +106,17 @@ export default function About() {
                     {label}
                   </p>
                   <p
-                    className={`text-[14px] font-semibold ${
+                    className={`font-semibold ${
                       label === 'Availability'
                         ? 'text-[#22C55E]'
                         : dark
                           ? 'text-white'
                           : 'text-[#0F172A]'
                     }`}
+                    style={{
+                      fontSize: label === 'Email' ? 12 : 14,
+                      wordBreak: 'break-all',
+                    }}
                   >
                     {value}
                   </p>
