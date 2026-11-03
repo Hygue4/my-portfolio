@@ -162,7 +162,7 @@ export default function Contact() {
               {
                 icon: '📍',
                 label: 'Location',
-                value: 'Nairobi, Kenya',
+                value: 'Kigali, Rwanda',
                 color: 'rgba(34,197,94,0.14)',
               },
               {
