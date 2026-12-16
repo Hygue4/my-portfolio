@@ -1,43 +1,79 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useTheme } from '../../hooks/useTheme';
+import { supabase } from '../../supabaseClient';
 
 export default function Contact() {
   const { dark } = useTheme();
-
-  // 1. Add state to detect mobile view for responsive inline styles
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
-
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     email: '',
+    phone: '',
     subject: '',
     message: '',
   });
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSending(true);
+    setError(false);
+
+    const { error: dbError } = await supabase.from('messages').insert([
+      {
+        first_name: formData.firstName,
+        last_name: formData.lastName,
+        email: formData.email,
+        phone: formData.phone,
+        subject: formData.subject,
+        message: formData.message,
+      },
+    ]);
+
+    setSending(false);
+
+    if (dbError) {
+      console.error(dbError);
+      setError(true);
+      setTimeout(() => setError(false), 5000);
+      return;
+    }
+
     setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 4000);
+    setTimeout(() => setSubmitted(false), 5000);
     setFormData({
       firstName: '',
       lastName: '',
       email: '',
+      phone: '',
       subject: '',
       message: '',
     });
   };
+
+  const socials = [
+    {
+      label: 'GitHub',
+      img: '/images/github.jpeg',
+      href: 'https://github.com/Hygue4',
+    },
+    {
+      label: 'LinkedIn',
+      img: '/images/linkedin.jpeg',
+      href: 'https://linkedin.com/in/YOUR_USERNAME',
+    },
+    {
+      label: 'WhatsApp',
+      img: '/images/whatsapp.jpeg',
+      href: 'https://wa.me/YOUR_PHONE_NUMBER',
+    },
+  ];
 
   const inputStyle = {
     width: '100%',
@@ -49,7 +85,6 @@ export default function Contact() {
     color: dark ? '#F1F5F9' : '#0F172A',
     fontFamily: 'inherit',
     outline: 'none',
-    transition: 'border-color 0.2s',
   };
 
   const labelStyle = {
@@ -60,41 +95,17 @@ export default function Contact() {
     display: 'block',
   };
 
-  const socialLinks = [
-    {
-      label: 'GitHub',
-      img: '/images/github.jpeg',
-      href: 'https://github.com/Hygue4',
-    },
-    {
-      label: 'LinkedIn',
-      img: '/images/linkedin.jpeg',
-      href: 'https://linkedin.com/in/ndanyuzwe-hygue-21a2a2347',
-    },
-    {
-      label: 'WhatsApp',
-      img: '/images/whatsapp.jpeg',
-      href: 'https://wa.me/254105245150',
-    },
-  ];
-
   return (
     <section
       id="contact"
       style={{
-        padding: isMobile ? '60px 0' : '100px 0', // Reduced padding for mobile
+        padding: '100px 0',
         background: dark ? '#1E293B' : '#FFFFFF',
       }}
     >
-      <div
-        style={{
-          maxWidth: 1200,
-          margin: '0 auto',
-          padding: isMobile ? '0 20px' : '0 28px',
-        }}
-      >
+      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 28px' }}>
         {/* HEADER */}
-        <div style={{ textAlign: 'center', marginBottom: isMobile ? 40 : 64 }}>
+        <div style={{ textAlign: 'center', marginBottom: 64 }}>
           <p
             style={{
               fontSize: 12,
@@ -132,7 +143,6 @@ export default function Contact() {
               maxWidth: 480,
               margin: '0 auto',
               color: dark ? '#94A3B8' : '#475569',
-              lineHeight: 1.6,
             }}
           >
             Have a project in mind? I'd love to hear from you. Let's build
@@ -140,65 +150,65 @@ export default function Contact() {
           </p>
         </div>
 
-        {/* CONTENT GRID - Fixed for mobile */}
+        {/* CONTENT GRID */}
         <div
           style={{
             display: 'grid',
-            // Change to 1 column on mobile, 2 columns on desktop
-            gridTemplateColumns: isMobile ? '1fr' : '1fr 1.5fr',
-            gap: isMobile ? 40 : 56,
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: 56,
             alignItems: 'start',
           }}
         >
-          {/* LEFT — CONTACT INFO */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+          {/* LEFT: CONTACT INFO */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
             {[
               {
                 icon: '📧',
                 label: 'Email',
                 value: 'ndanyuzwehygue@gmail.com',
-                color: 'rgba(59,130,246,0.14)',
+                bg: 'rgba(59,130,246,0.14)',
+                green: false,
               },
               {
                 icon: '📍',
                 label: 'Location',
                 value: 'Kigali, Rwanda',
-                color: 'rgba(34,197,94,0.14)',
+                bg: 'rgba(34,197,94,0.14)',
+                green: false,
               },
               {
                 icon: '🕐',
                 label: 'Availability',
                 value: 'Open to Opportunities',
-                color: 'rgba(168,85,247,0.14)',
+                bg: 'rgba(168,85,247,0.14)',
                 green: true,
               },
             ].map((item) => (
               <div
                 key={item.label}
-                style={{ display: 'flex', alignItems: 'center', gap: 16 }}
+                style={{ display: 'flex', alignItems: 'flex-start', gap: 16 }}
               >
                 <div
                   style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 12,
-                    background: item.color,
+                    width: 52,
+                    height: 52,
+                    borderRadius: 14,
+                    background: item.bg,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: 20,
+                    fontSize: 22,
                     flexShrink: 0,
                   }}
                 >
                   {item.icon}
                 </div>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <div
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       color: dark ? '#94A3B8' : '#475569',
-                      textTransform: 'uppercase',
-                      tracking: '1px',
+                      marginBottom: 4,
                     }}
                   >
                     {item.label}
@@ -207,6 +217,7 @@ export default function Contact() {
                     style={{
                       fontSize: 14,
                       fontWeight: 600,
+                      wordBreak: 'break-word',
                       color: item.green
                         ? '#22C55E'
                         : dark
@@ -221,41 +232,41 @@ export default function Contact() {
             ))}
 
             <div
-              style={{
-                height: 1,
-                background: dark ? '#334155' : '#E2E8F0',
-                margin: '8px 0',
-              }}
+              style={{ height: 1, background: dark ? '#334155' : '#E2E8F0' }}
             />
 
+            {/* Social links */}
             <div>
               <div
                 style={{
                   fontSize: 13,
                   fontWeight: 600,
                   color: dark ? '#94A3B8' : '#475569',
-                  marginBottom: 12,
+                  marginBottom: 16,
                 }}
               >
                 Find me on
               </div>
               <div style={{ display: 'flex', gap: 12 }}>
-                {socialLinks.map((s) => (
+                {socials.map((s) => (
                   <a
                     key={s.label}
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
+                    title={s.label}
                     style={{
-                      width: 40,
-                      height: 40,
+                      width: 44,
+                      height: 44,
                       borderRadius: '50%',
-                      border: dark ? '1px solid #334155' : '1px solid #E2E8F0',
-                      background: dark ? 'rgba(30, 41, 59, 0.5)' : 'white',
+                      border: dark ? '2px solid #334155' : '2px solid #E2E8F0',
+                      background: dark ? '#1E293B' : '#FFFFFF',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      padding: '10px',
+                      overflow: 'hidden',
+                      padding: 7,
+                      textDecoration: 'none',
                     }}
                   >
                     <img
@@ -265,8 +276,6 @@ export default function Contact() {
                         width: '100%',
                         height: '100%',
                         objectFit: 'contain',
-                        filter:
-                          dark && s.label === 'GitHub' ? 'invert(1)' : 'none',
                       }}
                     />
                   </a>
@@ -274,41 +283,42 @@ export default function Contact() {
               </div>
             </div>
 
+            {/* Blue card */}
             <div
               style={{
                 background: 'linear-gradient(135deg, #3B82F6, #2563EB)',
                 borderRadius: 20,
-                padding: '24px',
-                boxShadow: '0 8px 32px rgba(59,130,246,0.2)',
+                padding: '28px 24px',
+                boxShadow: '0 8px 32px rgba(59,130,246,0.35)',
               }}
             >
               <div
                 style={{
-                  fontSize: 17,
+                  fontSize: 18,
                   fontWeight: 700,
                   color: '#FFFFFF',
-                  marginBottom: 6,
+                  marginBottom: 8,
                 }}
               >
                 Let's work together!
               </div>
               <div
                 style={{
-                  fontSize: 13,
-                  color: 'rgba(255,255,255,0.85)',
-                  lineHeight: 1.6,
+                  fontSize: 14,
+                  color: 'rgba(255,255,255,0.8)',
+                  lineHeight: 1.7,
                 }}
               >
-                Currently available for freelance projects and full-time
-                opportunities.
+                I'm currently available for freelance projects and full-time
+                opportunities. Let's create something amazing!
               </div>
             </div>
           </div>
 
-          {/* RIGHT — FORM */}
+          {/* RIGHT: FORM */}
           <form
             onSubmit={handleSubmit}
-            style={{ display: 'flex', flexDirection: 'column', gap: 16 }}
+            style={{ display: 'flex', flexDirection: 'column', gap: 20 }}
           >
             {submitted && (
               <div
@@ -316,22 +326,38 @@ export default function Contact() {
                   background: 'rgba(34,197,94,0.15)',
                   border: '1px solid rgba(34,197,94,0.4)',
                   borderRadius: 12,
-                  padding: '12px',
+                  padding: '14px 20px',
                   color: '#22C55E',
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: 600,
                   textAlign: 'center',
                 }}
               >
-                ✅ Message sent! I'll get back to you soon.
+                Message sent! I will get back to you soon.
               </div>
             )}
 
-            {/* Name Row - Stack on mobile */}
+            {error && (
+              <div
+                style={{
+                  background: 'rgba(239,68,68,0.15)',
+                  border: '1px solid rgba(239,68,68,0.4)',
+                  borderRadius: 12,
+                  padding: '14px 20px',
+                  color: '#EF4444',
+                  fontSize: 14,
+                  fontWeight: 600,
+                  textAlign: 'center',
+                }}
+              >
+                Something went wrong. Please try again.
+              </div>
+            )}
+
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
                 gap: 16,
               }}
             >
@@ -341,7 +367,7 @@ export default function Contact() {
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
-                  placeholder="Ndanyuzwe"
+                  placeholder="Hygue"
                   required
                   style={inputStyle}
                 />
@@ -352,7 +378,7 @@ export default function Contact() {
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
-                  placeholder="Hygue"
+                  placeholder="Ndanyuzwe"
                   required
                   style={inputStyle}
                 />
@@ -367,6 +393,19 @@ export default function Contact() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="your@email.com"
+                required
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label style={labelStyle}>Phone Number</label>
+              <input
+                name="phone"
+                type="tel"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="+250 788 000 000"
                 required
                 style={inputStyle}
               />
@@ -392,28 +431,33 @@ export default function Contact() {
                 onChange={handleChange}
                 placeholder="Tell me about your project..."
                 required
-                rows={5}
-                style={{ ...inputStyle, resize: 'vertical', minHeight: 120 }}
+                rows={6}
+                style={{ ...inputStyle, resize: 'vertical', minHeight: 140 }}
               />
             </div>
 
             <button
               type="submit"
+              disabled={sending}
               style={{
-                width: isMobile ? '100%' : 'auto', // Full width button on mobile
-                background: 'linear-gradient(135deg, #3B82F6, #2563EB)',
+                alignSelf: 'flex-start',
+                background: sending
+                  ? '#334155'
+                  : 'linear-gradient(135deg, #3B82F6, #2563EB)',
                 color: '#FFFFFF',
                 padding: '14px 32px',
                 borderRadius: 50,
                 fontWeight: 600,
                 fontSize: 15,
                 border: 'none',
-                cursor: 'pointer',
-                boxShadow: '0 4px 18px rgba(59,130,246,0.3)',
+                cursor: sending ? 'not-allowed' : 'pointer',
+                boxShadow: sending
+                  ? 'none'
+                  : '0 4px 18px rgba(59,130,246,0.35)',
                 fontFamily: 'inherit',
               }}
             >
-              🚀 Send Message
+              {sending ? 'Sending...' : 'Send Message'}
             </button>
           </form>
         </div>

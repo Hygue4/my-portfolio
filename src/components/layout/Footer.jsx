@@ -193,7 +193,7 @@ export default function Footer() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               {[
                 { icon: '📧', text: 'ndanyuzwehygue@gmail.com' },
-                { icon: '📍', text: 'Nairobi, Kenya' },
+                { icon: '📍', text: 'Kigali, Rwanda' },
                 { icon: '💼', text: 'Available for Freelance' },
               ].map((item) => (
                 <div

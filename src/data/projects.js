@@ -1,6 +1,5 @@
 export const projectsData = [
   {
-    emoji: '🧠',
     bg: 'linear-gradient(135deg, #1e3a5f, #3B82F6)',
     title: 'QuizMaster App',
     tags: ['React', 'Tailwind'],
@@ -9,7 +8,6 @@ export const projectsData = [
     live: 'https://quizmaster-app-37en.vercel.app',
   },
   {
-    emoji: '📋',
     bg: 'linear-gradient(135deg, #1a2e1a, #22C55E)',
     title: 'Dynamic To-Do List',
     tags: ['JavaScript', 'HTML5'],
@@ -18,7 +16,6 @@ export const projectsData = [
     live: 'file:///C:/Users/NGABO/OneDrive/Desktop/ALX%20PROJECTS/dynamic-to-do-list-js/index.html',
   },
   {
-    emoji: '📱',
     bg: 'linear-gradient(135deg, #2d1b69, #a855f7)',
     title: 'Responsive Landing Page',
     tags: ['HTML5', 'Tailwind CSS'],
@@ -27,7 +24,6 @@ export const projectsData = [
     live: '#',
   },
   {
-    emoji: '🌦️',
     bg: 'linear-gradient(135deg, #2a1a0e, #f97316)',
     title: 'Weather App',
     tags: ['JavaScript', 'API Integration'],
@@ -36,7 +32,6 @@ export const projectsData = [
     live: '#',
   },
   {
-    emoji: '💬',
     bg: 'linear-gradient(135deg, #0d2137, #0ea5e9)',
     title: 'Chat Interface UI',
     tags: ['React.js', 'State Management'],
@@ -45,7 +40,6 @@ export const projectsData = [
     live: '#',
   },
   {
-    emoji: '💼',
     bg: 'linear-gradient(135deg, #1a1a2e, #e11d48)',
     title: 'Personal Portfolio',
     tags: ['React', 'TypeScript'],
